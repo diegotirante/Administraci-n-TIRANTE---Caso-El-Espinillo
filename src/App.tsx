@@ -269,10 +269,14 @@ export default function App() {
         {/* Main Stage */}
         <main className="flex-1 flex flex-col bg-slate-100 p-8 pt-4 overflow-y-auto relative">
            {/* Background Overlay (Reception) */}
-           <div 
-             className="absolute inset-0 opacity-10 grayscale pointer-events-none"
-             style={{ backgroundImage: `url(${VIDEO_STAGE_BG})`, backgroundSize: 'cover', backgroundPosition: 'center' }}
-           />
+           <div className="absolute inset-0 opacity-10 grayscale pointer-events-none overflow-hidden">
+             <img 
+               src={VIDEO_STAGE_BG} 
+               referrerPolicy="no-referrer"
+               className="w-full h-full object-cover"
+               alt="Background" 
+             />
+           </div>
 
            {/* Brand Watermark Overlay */}
            <div className="absolute top-12 right-12 text-slate-200 select-none text-right hidden lg:block italic pointer-events-none">
@@ -372,14 +376,24 @@ export default function App() {
                     onClick={() => openGallery(STEPS[currentStep].imageBefore || 'input_file_7.png')}
                     className="group rounded-[2rem] overflow-hidden relative aspect-square border-2 border-slate-100"
                   >
-                    <img src={STEPS[currentStep].imageBefore || 'input_file_7.png'} className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Old" />
+                    <img 
+                      src={STEPS[currentStep].imageBefore || 'input_file_7.png'} 
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" 
+                      alt="Old" 
+                    />
                     <p className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/80 text-[10px] text-white px-4 py-1.5 rounded-full font-black uppercase tracking-widest backdrop-blur-md">Tradicional</p>
                   </button>
                   <button 
                     onClick={() => openGallery(STEPS[currentStep].imageAfter)}
                     className="group rounded-[2rem] overflow-hidden relative aspect-square border-2 border-brand-accent shadow-lg shadow-brand-accent/20"
                   >
-                    <img src={STEPS[currentStep].imageAfter} className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" alt="Proposed" />
+                    <img 
+                      src={STEPS[currentStep].imageAfter} 
+                      referrerPolicy="no-referrer"
+                      className="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" 
+                      alt="Proposed" 
+                    />
                     <p className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-brand-primary text-brand-accent text-[10px] px-4 py-1.5 rounded-full font-black uppercase tracking-widest italic shadow-xl">TIRANTE®</p>
                   </button>
                 </div>
@@ -474,6 +488,7 @@ export default function App() {
             >
               <img 
                 src={selectedImage} 
+                referrerPolicy="no-referrer"
                 className="max-w-full max-h-[85vh] object-contain rounded-3xl shadow-[0_40px_100px_-20px_rgba(0,0,0,0.8)] border-4 border-white/10" 
                 alt="Reel view"
               />
