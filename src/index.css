@@ -1,0 +1,21 @@
+@import url('https://fonts.googleapis.com/css2?family=Montserrat:wght@300;400;500;600;700&display=swap');
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Montserrat", ui-sans-serif, system-ui, sans-serif;
+  --color-brand-primary: #dc143c;
+  --color-brand-accent: #fbbf24;
+  --color-brand-gold: #f59e0b;
+  --color-brand-success: #10b981;
+  --color-bg-stage: #fffcfc;
+}
+
+@layer base {
+  body {
+    @apply font-sans bg-slate-50 text-slate-900 selection:bg-brand-accent/30;
+  }
+}
+
+.perspective-1000 {
+  perspective: 1000px;
+}
