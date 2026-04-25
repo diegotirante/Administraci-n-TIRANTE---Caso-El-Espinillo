@@ -58,7 +58,7 @@ function VideoPlayer({ youtubeUrl }: { youtubeUrl: string }) {
 }
 
 // --- Constants ---
-const VIDEO_STAGE_BG = "oficina_recepcion_premium.jpg";
+const VIDEO_STAGE_BG = "input_file_8.png";
 const MAIN_VIDEO_URL = "https://www.youtube.com/watch?v=PKgSMy3zefs";
 
 const STEPS: Step[] = [
@@ -69,8 +69,8 @@ const STEPS: Step[] = [
     description: "Diego Ariel Tirante - Martillero y Corredor Público (UES21)",
     content: "Análisis práctico del Consorcio El Espinillo. Un edificio con potencial estancado por gestión ineficiente y conflictos vecinales.",
     videoUrl: MAIN_VIDEO_URL,
-    imageBefore: "oficina_antigua_elia_rescaldani.jpg",
-    imageAfter: "oficina_moderna_tirante.jpg",
+    imageBefore: "input_file_7.png",
+    imageAfter: "input_file_8.png",
     highlights: ["Gestión Humana", "Transparencia", "Compromiso UES21"]
   },
   {
@@ -80,8 +80,8 @@ const STEPS: Step[] = [
     description: "40 años de antigüedad sin modernización",
     content: "Morosidad extrema, ascensores obsoletos y riesgos eléctricos. Un espacio de calma convertido en foco de conflictos constantes.",
     videoUrl: MAIN_VIDEO_URL,
-    imageBefore: "hall_antiguo_con_humedad.jpg",
-    imageAfter: "hall_modernizado_el_espinillo.jpg",
+    imageBefore: "input_file_4.png",
+    imageAfter: "input_file_3.png",
     highlights: ["Morosidad Crítica", "Obsolescencia Técnica", "Riesgo Patrimonial"]
   },
   {
@@ -91,8 +91,8 @@ const STEPS: Step[] = [
     description: "3 Pilares hacia la Excelencia",
     content: "Reestructuración de servicios, plan de modernización técnica y gestión activa de cobranzas para recuperar la paz del consorcista cumplidor.",
     videoUrl: MAIN_VIDEO_URL,
-    imageBefore: "ascensor_antiguo_pb.jpg",
-    imageAfter: "terraza_edificio_el_espinillo_obras.jpg",
+    imageBefore: "input_file_1.png",
+    imageAfter: "input_file_0.png",
     highlights: ["Portería Profesional", "Seguridad Eléctrica", "Cobranza Ejecutiva"]
   },
   {
@@ -102,8 +102,8 @@ const STEPS: Step[] = [
     description: "El futuro de Administración TIRANTE®",
     content: "Transformar El Espinillo en un edificio inteligente. Digitalización asamblearia y cumplimiento estricto de normativas de seguridad de Córdoba.",
     videoUrl: MAIN_VIDEO_URL,
-    imageBefore: "tablero_el_espinillo_viejo.jpg",
-    imageAfter: "tablero_electrico_modernizado.jpg",
+    imageBefore: "input_file_5.png",
+    imageAfter: "input_file_6.png",
     highlights: ["Asambleas Digitales", "Valor de Mercado", "Innovación TIRANTE"]
   }
 ];
@@ -116,16 +116,16 @@ export default function App() {
 
   // All images for the "reel" gallery
   const ALL_IMAGES = [
-    "edificio_el_espinillo_fachada.jpg",
-    "terraza_edificio_el_espinillo_obras.jpg",
-    "ascensor_antiguo_pb.jpg",
-    "tablero_el_espinillo_viejo.jpg",
-    "hall_antiguo_con_humedad.jpg",
-    "oficina_antigua_elia_rescaldani.jpg",
-    "oficina_moderna_tirante.jpg",
-    "hall_modernizado_el_espinillo.jpg",
-    "tablero_electrico_modernizado.jpg",
-    "oficina_recepcion_premium.jpg"
+    "input_file_2.png",
+    "input_file_0.png",
+    "input_file_1.png",
+    "input_file_3.png",
+    "input_file_4.png",
+    "input_file_5.png",
+    "input_file_6.png",
+    "input_file_7.png",
+    "input_file_8.png",
+    "input_file_9.png"
   ];
   
   const nextStep = () => {
@@ -154,6 +154,22 @@ export default function App() {
     const prevIdx = (galleryIndex - 1 + ALL_IMAGES.length) % ALL_IMAGES.length;
     setGalleryIndex(prevIdx);
     setSelectedImage(ALL_IMAGES[prevIdx]);
+  };
+
+  const getImageTitle = (path: string) => {
+    const titles: Record<string, string> = {
+      "input_file_0.png": "Terraza y Maquinarias - Estado Crítico",
+      "input_file_1.png": "Ascensor Antiguo - Planta Baja",
+      "input_file_2.png": "Fachada Edificio El Espinillo",
+      "input_file_3.png": "Hall Central - Propuesta de Modernización",
+      "input_file_4.png": "Hall Central - Estado de Abandono y Humedad",
+      "input_file_5.png": "Tablero Eléctrico General Obsoleto",
+      "input_file_6.png": "Nuevo Tablero Eléctrico - Seguridad Total",
+      "input_file_7.png": "Oficina Elías José Rescaldani - Gestión Tradicional",
+      "input_file_8.png": "Oficina TIRANTE® - Innovación y Transparencia",
+      "input_file_9.png": "Detalle de Obras y Mejoras"
+    };
+    return titles[path] || path.replace('.png', '').replace('.jpg', '').replace(/_/g, ' ').toUpperCase();
   };
 
   return (
@@ -353,10 +369,10 @@ export default function App() {
                 <p className="text-slate-400 font-black text-[13px] uppercase tracking-wider mb-8">Evolución de Planta</p>
                 <div className="flex-1 grid grid-cols-2 gap-5">
                   <button 
-                    onClick={() => openGallery(STEPS[currentStep].imageBefore || 'oficina_antigua_elia_rescaldani.jpg')}
+                    onClick={() => openGallery(STEPS[currentStep].imageBefore || 'input_file_7.png')}
                     className="group rounded-[2rem] overflow-hidden relative aspect-square border-2 border-slate-100"
                   >
-                    <img src={STEPS[currentStep].imageBefore || 'oficina_antigua_elia_rescaldani.jpg'} className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Old" />
+                    <img src={STEPS[currentStep].imageBefore || 'input_file_7.png'} className="w-full h-full object-cover grayscale brightness-50 group-hover:grayscale-0 group-hover:scale-110 transition-all duration-700" alt="Old" />
                     <p className="absolute bottom-3 left-1/2 -translate-x-1/2 bg-black/80 text-[10px] text-white px-4 py-1.5 rounded-full font-black uppercase tracking-widest backdrop-blur-md">Tradicional</p>
                   </button>
                   <button 
@@ -464,7 +480,7 @@ export default function App() {
               
               <div className="mt-12 text-center">
                  <h4 className="text-4xl font-black text-white italic tracking-tighter mb-4">
-                   {selectedImage.replace('.jpg', '').replace(/_/g, ' ').toUpperCase()}
+                   {getImageTitle(selectedImage)}
                  </h4>
                  <div className="flex items-center justify-center gap-3">
                    {ALL_IMAGES.map((_, idx) => (
